@@ -71,7 +71,7 @@ Open `js/config.js`:
 - `allowedEmailDomain`: only emails ending in this domain can post. Use `""` to allow any email.
 - `adminEmail`, `adminName`, `office`, `supportHours`: shown in the Help section and used by "Report this note".
 
-## How the code works (for the viva)
+## How the code works 
 
 - **State and drawing:** one `state` object holds the current filters. `render()` filters and sorts the notes, then redraws the board and the counts. Every control just updates `state` and calls `render()`.
 - **Live feed:** `startFeed()` shows the 4 newest open notes. `setInterval` calls `nextFeedItem()` every 6 seconds, which moves an older note to the top with `pushToFeed()`. The CSS `slide-down` animation makes it drop in.
