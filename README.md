@@ -30,23 +30,7 @@ Built as a Web Development mini-project using **HTML5, CSS3 and vanilla JavaScri
 - **Font:** Outfit (Google Fonts).
 - **Buttons:** a colour slides across from the left on hover (a `::before` layer moved with `transform: translateX`).
 
-## Run it
 
-No install needed. Download or clone the repo and open `index.html` in a browser.
-
-```bash
-git clone https://github.com/<your-username>/unifind.git
-cd unifind
-# then double-click index.html, or use any static server, e.g.
-python3 -m http.server 8000
-```
-
-## Publish it free with GitHub Pages
-
-1. Push this folder to a GitHub repository.
-2. Go to **Settings, then Pages**.
-3. Under *Build and deployment*, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
-4. After a minute your site is live at `https://<your-username>.github.io/<repo-name>/`.
 
 ## Project structure
 
@@ -82,7 +66,7 @@ Open `js/config.js`:
 - **Photos:** the picked image is drawn onto a `<canvas>` at a maximum of 720px and saved as a compressed JPEG so `localStorage` doesn't fill up.
 - **Pop-ups:** built on the native `<dialog>` element, which gives focus trapping and Escape-to-close for free.
 
-## Known limits (honest scope)
+## Known limits 
 
 - It is a front-end demo. Notes and photos are saved **only in the visitor's own browser**, so other students can't see them.
 - The "live" feed replays the notes already on the board. It is not real-time data from other users.
@@ -96,17 +80,3 @@ Open `js/config.js`:
 - Admin moderation page for reports
 - Notifications when a note matches something you lost
 
-## Team
-
-| Name | Enrollment no. | Role |
-| --- | --- | --- |
-| _Member 1 (Team Leader)_ | | |
-| _Member 2_ | | |
-| _Member 3_ | | |
-| _Member 4_ | | |
-
-Section: _add here_
-
-## License
-
-Created for coursework. Add a license (for example MIT) if you want others to reuse it.
