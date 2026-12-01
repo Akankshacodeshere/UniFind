@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3b5bdb">
+  <meta name="description" content="UniFind is the campus board for lost and found items, borrowing supplies, and sharing study material.">
+  <title>UniFind | Lost it? Found it? Need it?</title>
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Tells the CSS that JavaScript is running (so scroll animations can be used safely) -->
+  <script>document.documentElement.className = "js";</script>
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="UniFind home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#3b5bdb"/>
+          <path d="M32 11a14 14 0 0 1 14 14c0 10-14 28-14 28S18 35 18 25a14 14 0 0 1 14-14z" fill="#fff"/>
+          <circle cx="32" cy="25" r="5.5" fill="#3b5bdb"/>
+        </svg>
+        <span class="brand-name">Uni<span>Find</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#types">Browse</a>
+        <a href="#board">Board</a>
+        <a href="#how">How it works</a>
+        <a href="#help">Help</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-small" type="button" id="saved-toggle" aria-pressed="false">
+          &#9733; <span class="btn-label">Saved</span> <span class="pill-count" id="saved-count">0</span>
+        </button>
+        <button class="btn btn-primary btn-small" type="button" data-open-form>Post a note</button>
+      </div>
+
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <!-- each line pops in one after another (see .word in style.css) -->
+        <h1 id="hero-title" class="hero-title">
+          <span class="word t-lost"   style="--i:0; --r:-2deg">Lost it?</span>
+          <span class="word t-found"  style="--i:1; --r:1.5deg">Found it?</span>
+          <span class="word t-borrow" style="--i:2; --r:-1deg">Need it?</span>
+          <span class="word t-offer"  style="--i:3; --r:2deg">Got a spare?</span>
+        </h1>
+
+        <p class="hero-text pop" style="--d:0.95s">
+          UniFind is our campus board. Post what you lost or found, borrow a calculator
+          for the day, or pass on notes you don't need anymore.
+        </p>
+
+        <form class="hero-search pop" id="hero-search" role="search" style="--d:1.1s">
+          <label class="sr-only" for="hero-q">Search the board</label>
+          <input id="hero-q" type="search" placeholder="Search earbuds, notes, keys" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+
+        <p class="quick-row pop" style="--d:1.25s">
+          <span>People are searching for:</span>
+          <button type="button" class="chip" data-q="calculator">calculator</button>
+          <button type="button" class="chip" data-q="notes">notes</button>
+          <button type="button" class="chip" data-q="keys">keys</button>
+          <button type="button" class="chip" data-q="umbrella">umbrella</button>
+        </p>
+
+        <p class="hero-post pop" style="--d:1.4s">
+          Something to share? <button type="button" class="btn btn-small" data-open-form>Post a note</button>
+        </p>
+      </div>
+
+      <!-- Twitter-style feed: new notes slide in at the top every few seconds -->
+      <section class="feed-card pop-right" aria-labelledby="feed-title">
+        <div class="feed-head">
+          <h2 id="feed-title">Campus feed <span class="live"><i></i>live</span></h2>
+          <span class="bell" title="New notes since you opened the page">
+            &#128276;<b class="bell-badge" id="bell-count" hidden>0</b>
+            <span class="sr-only">new notes</span>
+          </span>
+        </div>
+        <ul class="feed" id="hero-feed" aria-live="polite"></ul>
+      </section>
+    </section>
+
+    <!-- Scrolling ribbon (pure CSS animation) -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>&#128269; Lost</span><span>&#128588; Found</span><span>&#129309; Borrow</span><span>&#127873; Offer</span><span>&#128218; Study</span>
+        <span>&#128269; Lost</span><span>&#128588; Found</span><span>&#129309; Borrow</span><span>&#127873; Offer</span><span>&#128218; Study</span>
+        <span>&#128269; Lost</span><span>&#128588; Found</span><span>&#129309; Borrow</span><span>&#127873; Offer</span><span>&#128218; Study</span>
+        <span>&#128269; Lost</span><span>&#128588; Found</span><span>&#129309; Borrow</span><span>&#127873; Offer</span><span>&#128218; Study</span>
+      </div>
+    </div>
+
+    <!-- ============ BROWSE BY TYPE ============ -->
+    <section class="types wrap" id="types" aria-labelledby="types-title">
+      <h2 id="types-title" class="reveal from-left">What do you need today?</h2>
+      <p class="section-sub reveal from-left" style="--d:0.1s">Tap a card to jump to those notes.</p>
+
+      <div class="type-cards">
+        <button type="button" class="type-card t-lost reveal from-bottom" data-type="lost" style="--d:0s">
+          <span class="type-emoji">&#128269;</span>
+          <strong>Lost</strong>
+          <span class="type-desc">Can't find something? Post it here.</span>
+          <span class="type-count"><span data-type-count="lost">0</span> open</span>
+        </button>
+        <button type="button" class="type-card t-found reveal from-bottom" data-type="found" style="--d:0.08s">
+          <span class="type-emoji">&#128588;</span>
+          <strong>Found</strong>
+          <span class="type-desc">Found something? Help it get home.</span>
+          <span class="type-count"><span data-type-count="found">0</span> open</span>
+        </button>
+        <button type="button" class="type-card t-borrow reveal from-bottom" data-type="borrow" style="--d:0.16s">
+          <span class="type-emoji">&#129309;</span>
+          <strong>Borrow</strong>
+          <span class="type-desc">Need it just for a day?</span>
+          <span class="type-count"><span data-type-count="borrow">0</span> open</span>
+        </button>
+        <button type="button" class="type-card t-offer reveal from-bottom" data-type="offer" style="--d:0.24s">
+          <span class="type-emoji">&#127873;</span>
+          <strong>Offer</strong>
+          <span class="type-desc">Got spares? Give them a new home.</span>
+          <span class="type-count"><span data-type-count="offer">0</span> open</span>
+        </button>
+        <button type="button" class="type-card t-study reveal from-bottom" data-type="study" style="--d:0.32s">
+          <span class="type-emoji">&#128218;</span>
+          <strong>Study</strong>
+          <span class="type-desc">Notes, papers and cheat sheets.</span>
+          <span class="type-count"><span data-type-count="study">0</span> open</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ BOARD ============ -->
+    <section class="board wrap" id="board" aria-labelledby="board-title">
+      <div class="section-head">
+        <div class="reveal from-left">
+          <h2 id="board-title">The board</h2>
+          <p class="section-sub">Search, filter, and tap any note to contact the person who posted it.</p>
+        </div>
+        <button class="btn btn-primary reveal from-right" type="button" data-open-form>+ Post a note</button>
+      </div>
+
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by type of note">
+        <button type="button" class="tab" data-type="all" aria-pressed="true">All <span class="count" data-count="all">0</span></button>
+        <button type="button" class="tab t-lost" data-type="lost" aria-pressed="false">&#128269; Lost <span class="count" data-count="lost">0</span></button>
+        <button type="button" class="tab t-found" data-type="found" aria-pressed="false">&#128588; Found <span class="count" data-count="found">0</span></button>
+        <button type="button" class="tab t-borrow" data-type="borrow" aria-pressed="false">&#129309; Borrow <span class="count" data-count="borrow">0</span></button>
+        <button type="button" class="tab t-offer" data-type="offer" aria-pressed="false">&#127873; Offer <span class="count" data-count="offer">0</span></button>
+        <button type="button" class="tab t-study" data-type="study" aria-pressed="false">&#128218; Study <span class="count" data-count="study">0</span></button>
+      </div>
+
+      <div class="toolbar">
+        <label class="field field-search">
+          <span class="field-label">Search</span>
+          <input id="search" type="search" placeholder="Item, place or keyword" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">Category</span>
+          <select id="category">
+            <option value="all">All categories</option>
+            <option value="electronics">Electronics</option>
+            <option value="accessories">Accessories</option>
+            <option value="study">Study material</option>
+            <option value="books">Books and notes</option>
+            <option value="essentials">Everyday essentials</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Sort by</span>
+          <select id="sort">
+            <option value="recent">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+        </label>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="show-resolved"> Show resolved</label>
+          <label class="check"><input type="checkbox" id="saved-only"> Saved only</label>
+        </div>
+      </div>
+
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty-emoji">&#128064;</p>
+        <p class="empty-title">Nothing here yet</p>
+        <p>Try another word or clear the filters. If it isn't on the board, post it yourself!</p>
+        <div class="empty-actions">
+          <button type="button" class="btn" id="clear-filters">Clear filters</button>
+          <button type="button" class="btn btn-primary" data-open-form>Post a note</button>
+        </div>
+      </div>
+
+      <p class="board-note">
+        Demo version: notes and photos are saved only in this browser, so other students can't see them yet.
+      </p>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how wrap" id="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="reveal from-left">Easy as 1, 2, 3</h2>
+      <p class="section-sub reveal from-left" style="--d:0.1s">No account needed.</p>
+
+      <ol class="steps">
+        <li class="reveal from-left" style="--d:0s">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Post a note</h3>
+          <p>Say what you lost, found, need, or can give away. Add the place, the date and a photo if you have one.</p>
+        </li>
+        <li class="reveal from-bottom" style="--d:0.12s">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Get spotted</h3>
+          <p>Students search the board. When a note matches, they open it and email, call or WhatsApp you.</p>
+        </li>
+        <li class="reveal from-right" style="--d:0.24s">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>Meet and close it</h3>
+          <p>Hand it over on campus, then mark the note as resolved so nobody keeps searching.</p>
+        </li>
+      </ol>
+
+      <aside class="safety reveal from-left" aria-labelledby="safety-title">
+        <h3 id="safety-title">&#128737;&#65039; Stay safe when you meet</h3>
+        <ul>
+          <li>Pick a busy place like the library, canteen or main gate.</li>
+          <li>Ask the finder to describe the item before you share any proof.</li>
+          <li>Never share passwords, OTPs or your full ID number.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ============ HELP ============ -->
+    <section class="help wrap" id="help" aria-labelledby="help-title">
+      <h2 id="help-title" class="reveal from-left">Stuck? We've got you</h2>
+      <p class="section-sub reveal from-left" style="--d:0.1s">Quick answers, and who to contact if something looks wrong.</p>
+
+      <div class="help-grid">
+        <div class="faq reveal from-left">
+          <details>
+            <summary>How do I post a note?</summary>
+            <p>Click "Post a note", pick the type, fill in the details and publish. Use a clear title and a campus location that doesn't give away anything private.</p>
+          </details>
+          <details>
+            <summary>Why does it ask for a university email?</summary>
+            <p>So that only people from our campus post on the board. In this demo we only check that the address ends with the university domain. We don't send a verification code yet.</p>
+          </details>
+          <details>
+            <summary>Will other students see my note?</summary>
+            <p>Not in this demo. Notes live in your own browser. A shared version needs a server and a database, which is our next step.</p>
+          </details>
+          <details>
+            <summary>How do I remove or update a note?</summary>
+            <p>Open your note and use "Mark as resolved" once it's done, or "Delete note" to take it down. These buttons only show on notes posted from your browser.</p>
+          </details>
+          <details>
+            <summary>How do I report a suspicious note?</summary>
+            <p>Open the note and click "Report this note". It opens an email to the admin with the note's details filled in.</p>
+          </details>
+        </div>
+
+        <div class="contact-card reveal from-right">
+          <h3>Talk to a human</h3>
+          <dl>
+            <div><dt>Admin</dt><dd id="admin-name"></dd></div>
+            <div><dt>Email</dt><dd><a id="admin-email" href="#"></a></dd></div>
+            <div><dt>Office</dt><dd id="admin-office"></dd></div>
+            <div><dt>Hours</dt><dd id="admin-hours"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand brand-light" href="#top" aria-label="Back to top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#fff"/>
+          <path d="M32 11a14 14 0 0 1 14 14c0 10-14 28-14 28S18 35 18 25a14 14 0 0 1 14-14z" fill="#3b5bdb"/>
+          <circle cx="32" cy="25" r="5.5" fill="#fff"/>
+        </svg>
+        <span class="brand-name">UniFind</span>
+      </a>
+      <p>Made with &#9749; and too many tabs open. A Web Development mini-project.</p>
+      <p><button type="button" class="link-btn" id="reset-demo">Reset demo data</button></p>
+    </div>
+  </footer>
+
+  <!-- ============ POST FORM ============ -->
+  <dialog id="form-dialog" aria-labelledby="form-title">
+    <form id="post-form" class="dialog-inner" novalidate>
+      <button type="button" class="dialog-close" data-close aria-label="Close form">&times;</button>
+      <h2 id="form-title">Post a note</h2>
+
+      <fieldset class="type-picker">
+        <legend>What kind of note is it?</legend>
+        <label class="type-opt t-lost"><input type="radio" name="type" value="lost" checked><span>&#128269; I lost something</span></label>
+        <label class="type-opt t-found"><input type="radio" name="type" value="found"><span>&#128588; I found something</span></label>
+        <label class="type-opt t-borrow"><input type="radio" name="type" value="borrow"><span>&#129309; I need to borrow</span></label>
+        <label class="type-opt t-offer"><input type="radio" name="type" value="offer"><span>&#127873; I can lend or give</span></label>
+        <label class="type-opt t-study"><input type="radio" name="type" value="study"><span>&#128218; Study material</span></label>
+      </fieldset>
+
+      <div class="form-grid">
+        <label class="wide">Title
+          <input name="title" required maxlength="60" placeholder="e.g. Black earbuds case">
+        </label>
+
+        <label class="wide">Details
+          <textarea name="description" required maxlength="180" rows="3" placeholder="What does it look like? Anything that helps someone recognise it."></textarea>
+          <small class="counter" id="desc-counter">0 / 180</small>
+        </label>
+
+        <label>Category
+          <select name="category" required>
+            <option value="electronics">Electronics</option>
+            <option value="accessories">Accessories</option>
+            <option value="study">Study material</option>
+            <option value="books">Books and notes</option>
+            <option value="essentials">Everyday essentials</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+
+        <label>Where on campus
+          <input name="location" required maxlength="60" placeholder="e.g. Library, 2nd floor">
+        </label>
+
+        <label>Date
+          <input name="date" type="date" required>
+        </label>
+
+        <label>Your name
+          <input name="ownerName" required maxlength="50" placeholder="First name is fine" autocomplete="given-name">
+        </label>
+
+        <label class="wide">University email
+          <input name="email" id="email-input" type="email" required maxlength="100" autocomplete="email" placeholder="you@bennett.edu.in">
+          <small class="hint" id="email-hint"></small>
+        </label>
+
+        <label class="wide">Phone or WhatsApp (optional)
+          <input name="phone" type="tel" maxlength="24" placeholder="+91 98765 43210" autocomplete="tel">
+        </label>
+
+        <div class="wide photo-field">
+          <label for="photo-input" class="photo-label">Photo (optional)</label>
+          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp">
+          <small class="hint">JPG, PNG or WebP up to 8 MB. We shrink it before saving.</small>
+          <div class="photo-preview" id="photo-preview" hidden>
+            <img id="photo-preview-img" alt="Preview of the photo you picked">
+            <button type="button" class="link-btn" id="photo-remove">Remove photo</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <div class="form-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Pin it to the board</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ DETAIL VIEW ============ -->
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner" id="detail-body"></div>
+  </dialog>
+
+  <!-- ============ CONFIRM ============ -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" class="dialog-small">
+    <form method="dialog" class="dialog-inner">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-text"></p>
+      <div class="form-actions">
+        <button class="btn" value="cancel">Cancel</button>
+        <button class="btn btn-primary" id="confirm-ok" value="ok">Yes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
